@@ -1,0 +1,45 @@
+Create the Table
+
+CREATE TABLE online_sales (
+    order_id INT PRIMARY KEY,
+    order_date DATE,
+    product_id INT,
+    amount DECIMAL(10,2)
+);
+
+Insert Sample Data
+
+INSERT INTO online_sales (order_id, order_date, product_id, amount) VALUES
+(101, '2024-01-05', 201, 120.50),
+(102, '2024-01-15', 202, 85.00),
+(103, '2024-02-02', 203, 150.75),
+(104, '2024-02-18', 204, 95.20),
+(105, '2024-03-03', 205, 220.00),
+(106, '2024-03-14', 206, 130.40),
+(107, '2024-03-28', 207, 75.50),
+(108, '2024-04-06', 208, 180.10),
+(109, '2024-04-21', 209, 99.99),
+(110, '2024-04-27', 210, 145.75);
+
+Analyze Monthly Revenue and Order Volume
+
+SELECT 
+    EXTRACT(YEAR FROM order_date) AS year,
+    EXTRACT(MONTH FROM order_date) AS month,
+    SUM(amount) AS total_revenue,
+    COUNT(order_id) AS order_volume
+FROM online_sales
+GROUP BY year, month
+ORDER BY year, month;
+
+Limit to a Specific Time Period
+
+SELECT 
+    YEAR(order_date) AS year,
+    MONTH(order_date) AS month,
+    SUM(amount) AS total_revenue,
+    COUNT(order_id) AS order_volume
+FROM online_sales
+WHERE order_date BETWEEN '2024-01-01' AND '2024-03-31'
+GROUP BY year, month
+ORDER BY year, month;
